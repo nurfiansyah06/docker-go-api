@@ -5,7 +5,7 @@ WORKDIR /app
 COPY go.mod ./
 COPY main.go ./
 
-RUN go mod tidy && go build -o main .
+RUN go mod tidy && GOMAXPROCS=1 go build -p 1 -o main .
 
 EXPOSE 8090
 
