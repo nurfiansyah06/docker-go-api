@@ -6,9 +6,10 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"time"
 )
 
-const logFilePath = "api.log"
+var logFilePath = time.Now().Format("2006-01-02") + ".log"
 
 var accessLog *log.Logger
 
