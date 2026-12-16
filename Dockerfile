@@ -5,9 +5,8 @@ WORKDIR /app
 COPY go.mod ./
 COPY main.go ./
 
-RUN go mod tidy
-RUN go build -o main .
+RUN go mod tidy && go build -o main .
 
-EXPOSE 8080
+EXPOSE 8090
 
 CMD ["./main"]

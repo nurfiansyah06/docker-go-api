@@ -49,6 +49,6 @@ func main() {
 		fmt.Fprintln(w, "OK")
 	}))
 
-	log.Printf("Server running on port 8080, logging to %s", logFilePath)
-	log.Fatal(http.ListenAndServe(":8080", nil))
+	log.Printf("Server running on port 8090, logging to %s", logFilePath)
+	log.Fatal(http.ListenAndServe(":8090", nil))
 }
