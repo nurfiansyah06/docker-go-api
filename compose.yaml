@@ -1,10 +1,17 @@
 services:
   go-api:
     build: .
+    image: go-api:v1
+    container_name: go-api
     ports:
       - "8090:8090"
     environment:
-      - REDIS_HOST=redis
-      - REDIS_PORT=6379
+      REDIS_ADDR: redis:6379
     depends_on:
       - redis
+    restart: unless-stopped
+
+  redis:
+    image: redis:alpine
+    container_name: redis
+    restart: unless-stopped
