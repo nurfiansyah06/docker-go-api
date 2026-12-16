@@ -1,0 +1,10 @@
+services:
+  go-api:
+    build: .
+    ports:
+      - "8090:8090"
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    depends_on:
+      - redis
